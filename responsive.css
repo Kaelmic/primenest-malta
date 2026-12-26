@@ -1,0 +1,20 @@
+@media (max-width: 960px) {
+  .hero, .single-property-grid, .about-grid, .inquiry-wrap { grid-template-columns: 1fr; }
+  .hero-photo { min-height: 56vh; }
+  .services-list { grid-template-columns: 1fr 1fr; }
+  .property-filters { grid-template-columns: 1fr 1fr; }
+  .property-filters select { border-bottom: 1px solid var(--ink); }
+  .property-filters button { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .nav-links, .contact-btn { display: none; }
+  .menu-toggle { display: flex; }
+}
+
+@media (max-width: 620px) {
+  .property-grid, .services-list, .form-row { grid-template-columns: 1fr; }
+  .wide .property-image, .property-image { aspect-ratio: 4 / 5; }
+  .property-info { grid-template-columns: 1fr; }
+  .property-info h3, .price, .property-info .location, .status { grid-area: auto; text-align: left; }
+}

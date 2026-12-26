@@ -1,0 +1,683 @@
+:root {
+  --ink: #101010;
+  --soft: #5c5c5c;
+  --rule: #dcdcdc;
+  --blue: #2438c8;
+  --font: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(18px, 3vw, 44px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  background: #fff;
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  scroll-margin-top: 68px;
+  padding: clamp(72px, 9vw, 140px) var(--pad);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Wordmark and header */
+.wordmark {
+  position: fixed;
+  top: 17px;
+  left: var(--pad);
+  z-index: 1001;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: .8;
+  letter-spacing: -.055em;
+  padding-block: .03em .12em;
+  white-space: nowrap;
+  transform-origin: left top;
+}
+
+.big-wordmark .wordmark {
+  top: 0;
+  font-size: min(22vw, 40svh);
+}
+
+.nav-open .wordmark {
+  visibility: hidden;
+}
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 700;
+  height: 68px;
+  background: #fff;
+  border-bottom: 1px solid var(--ink);
+}
+
+.nav-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+}
+
+.logo-space {
+  width: 160px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a:hover,
+.contact-btn:hover,
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.contact-btn {
+  width: 160px;
+  text-align: right;
+}
+
+.menu-toggle {
+  display: none;
+  position: relative;
+  z-index: 1002;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 2px;
+  background: var(--ink);
+  transition: .25s;
+}
+
+.menu-toggle span:nth-child(2) {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+.mobile-nav {
+  position: fixed;
+  inset: 68px 0 0;
+  z-index: 699;
+  padding: 30px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: #fff;
+  visibility: hidden;
+  opacity: 0;
+  transition: .25s;
+}
+
+.mobile-nav.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.mobile-nav-links {
+  list-style: none;
+}
+
+.mobile-nav-links a {
+  display: block;
+  padding: 12px 0;
+  font-size: 2.2rem;
+  letter-spacing: -.03em;
+  border-bottom: 1px solid var(--ink);
+}
+
+.mobile-nav-backdrop {
+  display: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  font-weight: 500;
+  border: 1px solid var(--ink);
+  transition: background .2s, color .2s;
+}
+
+.primary-btn {
+  background: var(--ink);
+  color: #fff;
+}
+
+.primary-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.secondary-btn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Hero: the space at the top holds the big wordmark */
+.hero {
+  min-height: max(100svh, 640px);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--pad);
+  padding-top: calc(100px + min(21vw, 38svh));
+  padding-bottom: var(--pad);
+}
+
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  max-width: 17ch;
+}
+
+.hero-text {
+  color: var(--soft);
+  max-width: 44ch;
+  margin-bottom: 18px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-photo {
+  min-height: 270px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-photo div {
+  position: absolute;
+  inset: 0;
+  background: #b9bec2 url("images/1.png") center / cover;
+}
+
+/* Listings */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: 36px;
+}
+
+.section-header p {
+  color: var(--soft);
+}
+
+.property-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  border: 1px solid var(--ink);
+}
+
+.property-filters select,
+.property-filters button {
+  font: 500 1rem var(--font);
+  color: var(--ink);
+  background-color: #fff;
+  border: 0;
+  border-radius: 0;
+  padding: 16px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.property-filters select {
+  border-right: 1px solid var(--ink);
+}
+
+.property-filters button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.result-count {
+  margin: 14px 0 30px;
+  font-size: .95rem;
+  color: var(--soft);
+}
+
+.empty-state {
+  padding: 60px 0;
+  font-size: 1.8rem;
+  letter-spacing: -.02em;
+}
+
+.empty-state a {
+  text-decoration: underline;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px var(--pad);
+}
+
+.property-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.property-card.wide {
+  grid-column: 1 / -1;
+}
+
+.property-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #c9c9c6;
+}
+
+.wide .property-image {
+  aspect-ratio: 2.1;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.img-1 {
+  background-image: url("images/Modern-Apartment.png");
+}
+
+.img-2 {
+  background-image: url("images/Luxury Penthouse with Sea View.png");
+}
+
+.img-3 {
+  background-image: url("images/Townhouse with Private Yard.png");
+}
+
+.property-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 24px;
+  padding-top: 16px;
+  align-content: start;
+}
+
+.property-info h3 {
+  grid-area: 1 / 1;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+}
+
+.price {
+  grid-area: 1 / 2;
+  font-size: clamp(1.3rem, 2.2vw, 2.1rem);
+  letter-spacing: -.02em;
+  line-height: 1.02;
+  text-align: right;
+}
+
+.location {
+  color: var(--soft);
+}
+
+.property-info .location {
+  grid-area: 2 / 1;
+}
+
+.status {
+  grid-area: 2 / 2;
+  text-align: right;
+  color: var(--blue);
+}
+
+.property-info .specs,
+.property-link {
+  grid-column: 1 / -1;
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+}
+
+.specs div {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 6px;
+}
+
+.specs dt {
+  color: var(--soft);
+}
+
+.specs dt::first-letter {
+  text-transform: lowercase;
+}
+
+.property-link {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-weight: 500;
+}
+
+.property-link:hover {
+  color: var(--blue);
+}
+
+/* Selected property */
+.single-property {
+  border-top: 1px solid var(--ink);
+}
+
+.single-property-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--pad);
+  align-items: end;
+}
+
+.main-preview {
+  aspect-ratio: 3 / 2;
+  background: #c9c9c6 url("images/Modern-Apartment.png") center / cover;
+}
+
+.thumbnail-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.thumbnail-row button {
+  width: 96px;
+  height: 72px;
+  border: 0;
+  background: center / cover;
+  cursor: pointer;
+}
+
+.property-details h2 {
+  margin-bottom: 12px;
+}
+
+.property-details .price {
+  text-align: left;
+  margin: 22px 0;
+  font-size: 2.2rem;
+}
+
+.property-description {
+  margin: 18px 0 28px;
+  max-width: 46ch;
+}
+
+/* About + services */
+.about-section {
+  border-top: 1px solid var(--ink);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--pad);
+  align-items: start;
+}
+
+.about-copy {
+  display: grid;
+  gap: 18px;
+  max-width: 52ch;
+}
+
+.services-section {
+  padding-top: 0;
+}
+
+.services-section>h2 {
+  margin-bottom: 32px;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pad);
+}
+
+.service-item {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+
+.service-item h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.service-item p {
+  color: var(--soft);
+}
+
+/* Contact */
+.contact-section {
+  background: var(--blue);
+  color: #fff;
+}
+
+.inquiry-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(36px, 6vw, 100px);
+  align-items: start;
+}
+
+.inquiry-copy p {
+  margin-top: 20px;
+  max-width: 40ch;
+}
+
+.property-inquiry-form {
+  border-top: 1px solid #fff;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--pad);
+}
+
+.form-field {
+  border-bottom: 1px solid #fff;
+  padding: 14px 0 6px;
+}
+
+.form-field label {
+  display: block;
+  font-size: .9rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  font: 500 1.15rem var(--font);
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 0;
+}
+
+.form-field select option {
+  color: var(--ink);
+  background: #fff;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-field ::placeholder {
+  color: rgba(255, 255, 255, .55);
+}
+
+.contact-section :focus-visible {
+  outline-color: #fff;
+}
+
+.inquiry-submit {
+  margin-top: 26px;
+  width: 100%;
+  font: 500 1.2rem var(--font);
+  padding: 18px;
+  border: 0;
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.inquiry-submit:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.inquiry-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.inquiry-feedback {
+  display: none;
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.inquiry-feedback.show {
+  display: block;
+}
+
+/* Footer */
+.footer {
+  padding: 40px var(--pad);
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+
+.footer-brand strong {
+  font-weight: 600;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition-duration: .001ms !important;
+  }
+
+  .hero {
+    padding-top: 100px;
+  }
+}
+
+.hero-photo div {
+  background-size: 180%;
+  background-position: right bottom;
+  transform-origin: right bottom;
+}
+
+@media (max-width: 960px) {
+  .hero-photo div {
+    background-size: cover;
+  }
+}
